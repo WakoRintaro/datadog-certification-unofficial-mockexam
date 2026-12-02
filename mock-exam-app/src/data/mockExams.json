@@ -10680,9 +10680,9 @@
       {
         "id": "30",
         "question": {
-          "en": "Which status is shown in `datadog-agent status` if an integration is correctly configured but hasn't collected data yet?",
-          "ja": "インテグレーションが正しく構成されているがデータがまだ収集されていない場合、`datadog-agent status`にはどのステータスが表示されますか?",
-          "pt": "Qual status é exibido no `datadog-agent status` se uma integration está configurada corretamente, mas ainda não coletou dados?"
+          "en": "An integration check is correctly configured and its runs complete without errors or warnings, but it collects no metrics (Metric Samples: 0). Which status is shown for its instance in the Collector section of `datadog-agent status`?",
+          "ja": "インテグレーションのチェックが正しく構成され、実行もエラーや警告なく完了していますが、メトリクスを1件も収集していません(Metric Samples: 0)。`datadog-agent status` の Collector セクションで、このインスタンスにはどのステータスが表示されますか?",
+          "pt": "Um check de integration está configurado corretamente e suas execuções terminam sem erros nem warnings, mas ele não coleta nenhuma metric (Metric Samples: 0). Qual status é exibido para a instância na seção Collector do `datadog-agent status`?"
         },
         "options": [
           {
@@ -10692,7 +10692,7 @@
               "ja": "OK",
               "pt": "OK"
             },
-            "isCorrect": false
+            "isCorrect": true
           },
           {
             "id": "B",
@@ -10706,11 +10706,11 @@
           {
             "id": "C",
             "text": {
-              "en": "NO DATA (or simply doesn't appear in the collector list)",
-              "ja": "データがありません (または単にコレクター リストに表示されない)",
-              "pt": "NO DATA (ou simplesmente não aparece na lista do collector)"
+              "en": "NO DATA",
+              "ja": "NO DATA",
+              "pt": "NO DATA"
             },
-            "isCorrect": true
+            "isCorrect": false
           },
           {
             "id": "D",
@@ -10723,9 +10723,9 @@
           }
         ],
         "explanation": {
-          "en": "If a check is loaded but hasn't completed its first run or found any metrics, it won't appear as \"OK\" in the collector list yet.",
-          "ja": "チェックがロードされていても、最初の実行が完了していない場合、またはメトリクスが見つかっていない場合、コレクター リストにはまだ「OK」として表示されません。",
-          "pt": "Se um check está carregado, mas ainda não concluiu sua primeira execução ou não encontrou nenhuma metric, ele ainda não aparece como \"OK\" na lista do collector."
+          "en": "In the Collector section, an instance's status depends only on its last run: [ERROR] if it had an error, [WARNING] if it had warnings, and [OK] otherwise. The number of metrics collected does not affect the status, so a check that runs cleanly but collects 0 metrics is still shown as [OK] with \"Metric Samples: Last Run: 0\". There is no \"NO DATA\" or \"UNKNOWN\" status for checks. To troubleshoot missing data, look at the Metric Samples count and the check's configuration, not only the status label.",
+          "ja": "Collector セクションでのインスタンスのステータスは、最後の実行結果だけで決まります。エラーがあれば [ERROR]、警告があれば [WARNING]、どちらもなければ [OK] です。収集したメトリクス数はステータスに影響しないため、エラーなく実行されてメトリクスが0件のチェックも [OK] と表示され、「Metric Samples: Last Run: 0」となります。チェックに「NO DATA」や「UNKNOWN」というステータスはありません。データが届かない場合は、ステータスラベルだけでなく Metric Samples の件数やチェックの設定を確認します。",
+          "pt": "Na seção Collector, o status de uma instância depende apenas da última execução: [ERROR] se houve erro, [WARNING] se houve warnings e [OK] nos demais casos. A quantidade de metrics coletadas não afeta o status, então um check que executa sem problemas mas coleta 0 metrics continua aparecendo como [OK], com \"Metric Samples: Last Run: 0\". Não existe status \"NO DATA\" ou \"UNKNOWN\" para checks. Para investigar dados ausentes, verifique a contagem de Metric Samples e a configuração do check, não apenas o rótulo de status."
         }
       },
       {
