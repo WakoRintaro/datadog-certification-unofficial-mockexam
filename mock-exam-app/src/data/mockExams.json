@@ -4342,16 +4342,16 @@
       {
         "id": "86",
         "question": {
-          "en": "Which Datadog Agent version introduced the unified binary (combining the old collector, agent, and dogstatsd)?",
-          "ja": "統合バイナリ (古いコレクター、エージェント、dogstatsd を組み合わせたもの) を導入した Datadog Agent のバージョンはどれですか?",
-          "pt": "Qual versão do Datadog Agent introduziu o binário unificado (combinando o antigo collector, o agent e o dogstatsd)?"
+          "en": "Which Datadog Agent version introduced the unified binary (combining the old Forwarder, Collector, and DogStatsD processes)?",
+          "ja": "統合バイナリ（従来の Forwarder、Collector、DogStatsD の各プロセスをまとめたもの）を導入した Datadog Agent のバージョンはどれですか?",
+          "pt": "Qual versão do Datadog Agent introduziu o binário unificado (combinando os antigos processos Forwarder, Collector e DogStatsD)?"
         },
         "options": [
           {
             "id": "A",
             "text": {
               "en": "Agent v4",
-              "ja": "エージェントv4",
+              "ja": "Agent v4",
               "pt": "Agent v4"
             },
             "isCorrect": false
@@ -4360,7 +4360,7 @@
             "id": "B",
             "text": {
               "en": "Agent v5",
-              "ja": "エージェントv5",
+              "ja": "Agent v5",
               "pt": "Agent v5"
             },
             "isCorrect": false
@@ -4369,7 +4369,7 @@
             "id": "C",
             "text": {
               "en": "Agent v6",
-              "ja": "エージェントv6",
+              "ja": "Agent v6",
               "pt": "Agent v6"
             },
             "isCorrect": true
@@ -4378,16 +4378,16 @@
             "id": "D",
             "text": {
               "en": "Agent v7",
-              "ja": "エージェント v7",
+              "ja": "Agent v7",
               "pt": "Agent v7"
             },
             "isCorrect": false
           }
         ],
         "explanation": {
-          "en": "Agent v6 (released in 2018) rewrote the Agent in Go, unified the binary, introduced the new log pipeline, and dropped the Python 2 interpreter as a core requirement.",
-          "ja": "Agent v6 (2018 年リリース) では、Go で Agent を書き直し、バイナリを統合し、新しいログ パイプラインを導入し、コア要件としての Python 2 インタープリターを削除しました。",
-          "pt": "O Agent v6 (lançado em 2018) reescreveu o Agent em Go, unificou o binário, introduziu o novo log pipeline e deixou de exigir o interpretador Python 2 como requisito central."
+          "en": "Agent v6 is a complete rewrite of the core Agent in Go. The three processes that Agent v5 ran (the Forwarder, the Collector, and DogStatsD) became a single process, the Agent. Agent v6 also added log collection. It still uses the Python 2 runtime for checks by default (Python 3 is optional from v6.14); Agent v7 is the version that supports only Python 3.",
+          "ja": "Agent v6 では、コアの Agent が Go で全面的に書き直されました。Agent v5 が動かしていた3つのプロセス（Forwarder、Collector、DogStatsD）は、Agent という1つのプロセスにまとめられました。ログの収集に対応したのも Agent v6 からです。なお、Agent v6 はチェックの実行に標準で Python 2 ランタイムを使います（v6.14 以降は Python 3 も選べます）。Python 3 だけに対応したのは Agent v7 です。",
+          "pt": "O Agent v6 é uma reescrita completa do core Agent em Go. Os três processos que o Agent v5 executava (o Forwarder, o Collector e o DogStatsD) passaram a ser um único processo, o Agent. O Agent v6 também passou a coletar logs. Por padrão, ele ainda usa o runtime Python 2 para os checks (o Python 3 é opcional a partir da v6.14); o Agent v7 é a versão que suporta apenas Python 3."
         }
       },
       {
@@ -5361,9 +5361,9 @@
           }
         ],
         "explanation": {
-          "en": "On macOS, while the binary and default configuration templates are installed in `/opt/datadog-agent/`, the active configuration file is specifically located in `/opt/datadog-agent/etc/datadog.yaml`. (Note: Some documentation might mention `/etc/datadog-agent/`, but those are usually symbolic links to the `/opt/` path).",
-          "ja": "macOS では、バイナリおよびデフォルトの設定テンプレートは `/opt/datadog-agent/` にインストールされますが、アクティブな設定ファイルは特に `/opt/datadog-agent/etc/datadog.yaml` にあります。(注: ドキュメントによっては `/etc/datadog-agent/` と記載されている場合がありますが、これらは通常 `/opt/` パスへのシンボリック リンクです)。",
-          "pt": "No macOS, embora o binário e os templates de configuração padrão sejam instalados em `/opt/datadog-agent/`, o arquivo de configuração ativo fica especificamente em `/opt/datadog-agent/etc/datadog.yaml`. (Observação: algumas documentações podem mencionar `/etc/datadog-agent/`, mas geralmente são links simbólicos para o caminho `/opt/`)."
+          "en": "On macOS, the Agent is installed under `/opt/datadog-agent/`, and its main configuration file is `/opt/datadog-agent/etc/datadog.yaml` (integration configurations are in `/opt/datadog-agent/etc/conf.d/`). `/etc/datadog-agent/datadog.yaml` is the path on Linux, not macOS.",
+          "ja": "macOS では Agent は `/opt/datadog-agent/` の下にインストールされ、メインの設定ファイルは `/opt/datadog-agent/etc/datadog.yaml` です（インテグレーションの設定は `/opt/datadog-agent/etc/conf.d/` にあります）。`/etc/datadog-agent/datadog.yaml` は Linux でのパスで、macOS のものではありません。",
+          "pt": "No macOS, o Agent é instalado em `/opt/datadog-agent/`, e o arquivo de configuração principal é `/opt/datadog-agent/etc/datadog.yaml` (as configurações das integrations ficam em `/opt/datadog-agent/etc/conf.d/`). `/etc/datadog-agent/datadog.yaml` é o caminho no Linux, e não no macOS."
         }
       },
       {
@@ -25186,7 +25186,7 @@
         "id": "44",
         "question": {
           "en": "You send a metric with a timestamp that is 5 minutes in the future. What happens?",
-          "ja": "5 分後のタイムスタンプを持つメトリクスを送信します。何が起こるのですか？",
+          "ja": "5分後のタイムスタンプを付けたメトリクスを送信しました。どうなりますか?",
           "pt": "Você envia uma metric com um timestamp 5 minutos no futuro. O que acontece?"
         },
         "options": [
@@ -25194,7 +25194,7 @@
             "id": "A",
             "text": {
               "en": "It is accepted.",
-              "ja": "受け付けております。",
+              "ja": "受け付けられる。",
               "pt": "Ela é aceita."
             },
             "isCorrect": true
@@ -25203,7 +25203,7 @@
             "id": "B",
             "text": {
               "en": "It is rejected.",
-              "ja": "それは拒否されます。",
+              "ja": "拒否される。",
               "pt": "Ela é rejeitada."
             },
             "isCorrect": false
@@ -25212,7 +25212,7 @@
             "id": "C",
             "text": {
               "en": "It is adjusted to now.",
-              "ja": "現在は調整済みです。",
+              "ja": "タイムスタンプが現在時刻に書き換えられる。",
               "pt": "Ela é ajustada para agora."
             },
             "isCorrect": false
@@ -25220,17 +25220,17 @@
           {
             "id": "D",
             "text": {
-              "en": "it creates a new dashboard.",
-              "ja": "新しいダッシュボードが作成されます。",
+              "en": "It creates a new dashboard.",
+              "ja": "新しいダッシュボードが作成される。",
               "pt": "Ela cria um novo dashboard."
             },
             "isCorrect": false
           }
         ],
         "explanation": {
-          "en": "Datadog allows for a small amount of data in the \"near future,\" but long-term future data is rejected.",
-          "ja": "Datadog では、「近い将来」の少量のデータは許可されますが、長期的な将来のデータは拒否されます。",
-          "pt": "O Datadog permite uma pequena quantidade de dados no \"futuro próximo\", mas dados de futuro distante são rejeitados."
+          "en": "The metrics API accepts timestamps that are \"not more than 10 minutes in the future or more than 1 hour in the past.\" Five minutes in the future is inside that window, so the point is accepted with its own timestamp. A point more than 10 minutes in the future is not accepted.",
+          "ja": "メトリクス API が受け付けるタイムスタンプは、\"not more than 10 minutes in the future or more than 1 hour in the past\"（未来は10分まで、過去は1時間まで）です。5分後はこの範囲内なので、データポイントはそのタイムスタンプのまま受け付けられます。10分より先の未来のデータポイントは受け付けられません。",
+          "pt": "A API de metrics aceita timestamps \"not more than 10 minutes in the future or more than 1 hour in the past.\" Cinco minutos no futuro estão dentro dessa janela, então o ponto é aceito com o próprio timestamp. Um ponto com mais de 10 minutos no futuro não é aceito."
         }
       },
       {
