@@ -20843,52 +20843,52 @@
       {
         "id": "49",
         "question": {
-          "en": "Which command allows you to view the \"Runtime Metrics\" of the Agent itself (e.g., how much memory the Agent is using)?",
-          "ja": "エージェント自体の「実行時メトリクス」(エージェントが使用しているメモリ量など) を表示できるコマンドはどれですか?",
-          "pt": "Qual opção permite ver as \"Runtime Metrics\" do próprio Agent (por exemplo, quanta memória o Agent está usando)?"
+          "en": "You want to graph the CPU and memory usage of the Agent process itself over time on a dashboard, using per-process metrics collected by an Agent check (integration). What should you do?",
+          "ja": "Agent プロセス自体の CPU・メモリ使用量を、Agent のチェック (インテグレーション) が収集するプロセス単位のメトリクスを使って、ダッシュボードで時系列にグラフ化したいと考えています。どうすればよいですか?",
+          "pt": "Você quer acompanhar, ao longo do tempo, o uso de CPU e memória do próprio processo do Agent em um dashboard, usando metrics por processo coletadas por um check (integration) do Agent. O que você deve fazer?"
         },
         "options": [
           {
             "id": "A",
             "text": {
-              "en": "`datadog-agent status`",
-              "ja": "`datadog-agent status`",
-              "pt": "`datadog-agent status`"
+              "en": "Graph the `datadog.agent.running` metric, which the Agent sends by default and which reports its own CPU and memory usage.",
+              "ja": "Agent がデフォルトで送信する `datadog.agent.running` メトリクスをグラフ化します。このメトリクスは Agent 自身の CPU・メモリ使用量を表します。",
+              "pt": "Criar gráficos da metric `datadog.agent.running`, que o Agent envia por padrão e que informa o próprio uso de CPU e memória."
             },
             "isCorrect": false
           },
           {
             "id": "B",
             "text": {
-              "en": "`datadog-agent runtime`",
-              "ja": "`datadog-agent runtime`",
-              "pt": "`datadog-agent runtime`"
+              "en": "Graph host-level system metrics such as `system.cpu.user` and `system.mem.used`, filtered by the `process_name:agent` tag.",
+              "ja": "`process_name:agent` タグで絞り込んだ、`system.cpu.user` や `system.mem.used` などのホスト単位のシステムメトリクスをグラフ化します。",
+              "pt": "Criar gráficos de metrics de sistema do host, como `system.cpu.user` e `system.mem.used`, filtradas pela tag `process_name:agent`."
             },
             "isCorrect": false
           },
           {
             "id": "C",
             "text": {
-              "en": "The standard system metrics (like `process.cpu.pct` with the tag `process_name:agent`).",
-              "ja": "標準システムメトリクス (`process_name:agent`タグが付いた`process.cpu.pct`など)。",
-              "pt": "As metrics de sistema padrão (como `process.cpu.pct` com a tag `process_name:agent`)."
+              "en": "Configure the Process check to watch the Agent process and graph metrics like `system.processes.cpu.pct` and `system.processes.mem.rss`, filtered by the `process_name` tag.",
+              "ja": "Process チェックで Agent プロセスを監視するよう設定し、`process_name` タグで絞り込んだ `system.processes.cpu.pct` や `system.processes.mem.rss` などのメトリクスをグラフ化します。",
+              "pt": "Configurar o Process check para monitorar o processo do Agent e criar gráficos de metrics como `system.processes.cpu.pct` e `system.processes.mem.rss`, filtradas pela tag `process_name`."
             },
             "isCorrect": true
           },
           {
             "id": "D",
             "text": {
-              "en": "`datadog-agent health`",
-              "ja": "`datadog-agent health`",
-              "pt": "`datadog-agent health`"
+              "en": "Enable debug logging in `datadog.yaml` and configure a log-based metric to extract the Agent's CPU and memory usage from `agent.log`.",
+              "ja": "`datadog.yaml` でデバッグログを有効にし、ログベースのメトリクスを設定して `agent.log` から Agent の CPU・メモリ使用量を抽出します。",
+              "pt": "Habilitar o log de debug no `datadog.yaml` e configurar uma metric baseada em logs para extrair do `agent.log` o uso de CPU e memória do Agent."
             },
             "isCorrect": false
           }
         ],
         "explanation": {
-          "en": "The Agent itself is a process monitored by the Agent.",
-          "ja": "エージェント自体は、エージェントによって監視されるプロセスです。",
-          "pt": "O próprio Agent é um processo monitorado pelo Agent."
+          "en": "The Process check can collect resource usage metrics for specific processes on the host, including the Agent process, and reports metrics such as `system.processes.cpu.pct` and `system.processes.mem.rss`, tagged with `process_name`. `datadog.agent.running` only indicates whether the Agent is running and sending data; it does not measure CPU or memory. Host-level metrics such as `system.cpu.user` and `system.mem.used` cover the whole host and do not include a process-specific `process_name` tag by default, so they cannot be narrowed down to the Agent process. Enabling debug logging makes the Agent's logs more verbose, but it does not automatically write the Agent's CPU and memory usage to `agent.log` as numeric values to extract. A log-based metric is also generated from logs in Datadog, not collected by an Agent check.",
+          "ja": "Process チェックは、Agent プロセスを含め、ホスト上の特定のプロセスのリソース使用量メトリクスを収集でき、`process_name` タグ付きで `system.processes.cpu.pct` や `system.processes.mem.rss` などを送信します。`datadog.agent.running` は Agent が動作してデータを送信しているかどうかを示すだけで、CPU やメモリは測りません。`system.cpu.user` や `system.mem.used` などはホスト全体の値で、デフォルトではプロセスを識別する `process_name` タグが付かないため、Agent プロセスだけに絞り込めません。デバッグログを有効にすると Agent のログ出力は詳細になりますが、Agent の CPU・メモリ使用量が抽出できる数値として `agent.log` に自動で書き出されるわけではありません。また、ログベースのメトリクスは Datadog 側でログから生成するもので、Agent のチェックが収集するメトリクスではありません。",
+          "pt": "O Process check pode coletar metrics de uso de recursos de processos específicos no host, incluindo o processo do Agent, e envia metrics como `system.processes.cpu.pct` e `system.processes.mem.rss`, com a tag `process_name`. A `datadog.agent.running` apenas indica se o Agent está em execução e enviando dados; ela não mede CPU nem memória. Metrics como `system.cpu.user` e `system.mem.used` se referem ao host inteiro e, por padrão, não têm uma tag `process_name` que identifique o processo, então não podem ser filtradas para o processo do Agent. Habilitar o log de debug deixa os logs do Agent mais detalhados, mas não faz o Agent gravar automaticamente no `agent.log` o próprio uso de CPU e memória como valores numéricos para extrair. Além disso, uma metric baseada em logs é gerada a partir dos logs no Datadog, e não coletada por um check do Agent."
         }
       },
       {
