@@ -7205,52 +7205,52 @@
       {
         "id": "52",
         "question": {
-          "en": "You are troubleshooting an integration. The `check` command works, but no data shows up in the UI. What could be the problem?",
-          "ja": "インテグレーションのトラブルシューティングを行っています。`check`コマンドは機能しますが、UI にデータが表示されません。何が問題なのでしょうか?",
-          "pt": "Você está fazendo o troubleshooting de uma integration. O comando `check` funciona, mas nenhum dado aparece na UI. Qual pode ser o problema?"
+          "en": "`datadog-agent check cpu` runs successfully and prints metrics, but no new data shows up in the Datadog UI. Why doesn't a successful `check` prove that data reaches Datadog?",
+          "ja": "`datadog-agent check cpu` は成功してメトリクスが表示されましたが、Datadog の UI に新しいデータが出てきません。`check` が成功しても、データが Datadog に届いている証明にならないのはなぜですか?",
+          "pt": "`datadog-agent check cpu` é executado com sucesso e mostra metrics, mas nenhum dado novo aparece na Datadog UI. Por que um `check` bem-sucedido não prova que os dados chegam ao Datadog?"
         },
         "options": [
           {
             "id": "A",
             "text": {
-              "en": "The API key in `datadog.yaml` is different from the one used by the CLI.",
-              "ja": "`datadog.yaml`の API キーは、CLI で使用されるものとは異なります。",
-              "pt": "A API Key no `datadog.yaml` é diferente da usada pela CLI."
+              "en": "`check` sends metrics only after the Agent service is restarted.",
+              "ja": "`check` は Agent サービスを再起動したあとにだけメトリクスを送信するから。",
+              "pt": "O `check` só envia metrics depois que o serviço do Agent é reiniciado."
             },
             "isCorrect": false
           },
           {
             "id": "B",
             "text": {
-              "en": "The Agent has no internet access.",
-              "ja": "エージェントはインターネットにアクセスできません。",
-              "pt": "O Agent não tem acesso à internet."
+              "en": "`check` sends metrics only when run with the `--flare` flag.",
+              "ja": "`check` は `--flare` フラグを付けたときだけメトリクスを送信するから。",
+              "pt": "O `check` só envia metrics quando executado com a flag `--flare`."
             },
             "isCorrect": false
           },
           {
             "id": "C",
             "text": {
-              "en": "There is a delay (lag) in the Datadog UI.",
-              "ja": "Datadog UI に遅延 (ラグ) が発生します。",
-              "pt": "Há um atraso (lag) na Datadog UI."
+              "en": "`check` runs the check locally and prints the results; it does not send them to Datadog.",
+              "ja": "`check` はチェックをローカルで実行して結果を表示するだけで、Datadog には送信しないから。",
+              "pt": "O `check` executa o check localmente e mostra os resultados; ele não os envia ao Datadog."
             },
             "isCorrect": true
           },
           {
             "id": "D",
             "text": {
-              "en": "The integration is not supported on Windows.",
-              "ja": "このインテグレーションは Windows ではサポートされていません。",
-              "pt": "A integration não é suportada no Windows."
+              "en": "`check` sends metrics under the hostname `localhost`, so they appear on another host.",
+              "ja": "`check` はホスト名 `localhost` でメトリクスを送信するので、別のホストのデータとして表示されるから。",
+              "pt": "O `check` envia metrics com o hostname `localhost`, então elas aparecem em outro host."
             },
             "isCorrect": false
           }
         ],
         "explanation": {
-          "en": "Troubleshooting missing data requires checking all stages: config validity, service status, network connectivity, and UI lag.",
-          "ja": "データ欠落のトラブルシューティングには、構成の有効性、サービスのステータス、ネットワーク接続、UI の遅延など、すべての段階をチェックする必要があります。",
-          "pt": "Fazer o troubleshooting de dados ausentes exige verificar todas as etapas: validade da configuração, status do serviço, conectividade de rede e lag da UI."
+          "en": "`datadog-agent check` is a troubleshooting command. It runs one check and prints what it collected, but it uses a no-op forwarder and disables flushing, so nothing is sent to Datadog. A successful `check` shows that the check works, not that the Agent can deliver data. To find out why data is missing, look at the running Agent: `datadog-agent status`, the Agent logs, network access to the Datadog site (port 443, proxy), and the API key. `--flare` only saves the check output to a local file.",
+          "ja": "`datadog-agent check` はトラブルシューティング用のコマンドです。チェックを1つ実行して集めた値を表示しますが、何もしない forwarder を使い、フラッシュも無効にしているため、Datadog には何も送信しません。`check` の成功が示すのはチェックが動くことで、Agent がデータを届けられることではありません。データが届かない原因は、動作中の Agent について `datadog-agent status`、Agent のログ、Datadog サイトへのネットワーク接続（ポート 443、プロキシ）、API キーを確認して調べます。`--flare` はチェックの出力をローカルのファイルに保存するだけです。",
+          "pt": "`datadog-agent check` é um comando de troubleshooting. Ele executa um check e mostra o que coletou, mas usa um forwarder no-op e desativa o flush, então nada é enviado ao Datadog. Um `check` bem-sucedido mostra que o check funciona, não que o Agent consegue entregar os dados. Para descobrir por que os dados não aparecem, verifique o Agent em execução: `datadog-agent status`, os logs do Agent, o acesso de rede ao site do Datadog (porta 443, proxy) e a API Key. `--flare` só salva a saída do check em um arquivo local."
         }
       },
       {
@@ -10017,9 +10017,9 @@
       {
         "id": "17",
         "question": {
-          "en": "To enable \"Live Processes\" monitoring, which parameter must be enabled in `datadog.yaml`?",
-          "ja": "「ライブ プロセス」監視を有効にするには、`datadog.yaml`でどのパラメータを有効にする必要がありますか?",
-          "pt": "Para habilitar o monitoramento de \"Live Processes\", qual parâmetro deve ser habilitado no `datadog.yaml`?"
+          "en": "On a Linux host running Agent v7, which setting in `datadog.yaml` enables Live Processes collection? (Nested keys are written with dots.)",
+          "ja": "Agent v7 が動く Linux ホストで、Live Processes の収集を有効にする `datadog.yaml` の設定はどれですか?（ネストしたキーはドットでつないで表記しています）",
+          "pt": "Em um host Linux com o Agent v7, qual configuração no `datadog.yaml` habilita a coleta de Live Processes? (Chaves aninhadas estão escritas com pontos.)"
         },
         "options": [
           {
@@ -10043,9 +10043,9 @@
           {
             "id": "C",
             "text": {
-              "en": "`process_config: enabled: true`",
-              "ja": "`process_config: enabled: true`",
-              "pt": "`process_config: enabled: true`"
+              "en": "`process_config.process_collection.enabled: true`",
+              "ja": "`process_config.process_collection.enabled: true`",
+              "pt": "`process_config.process_collection.enabled: true`"
             },
             "isCorrect": true
           },
@@ -10060,9 +10060,9 @@
           }
         ],
         "explanation": {
-          "en": "The process agent is enabled via the `process_config` block: `enabled: true`.",
-          "ja": "プロセス エージェントは、`process_config` ブロック: `enabled: true` によって有効になります。",
-          "pt": "O process agent é habilitado por meio do bloco `process_config`: `enabled: true`."
+          "en": "Live Processes is enabled by setting `enabled: true` under `process_collection` in the `process_config` section of `datadog.yaml`, then restarting the Agent. The equivalent environment variable is `DD_PROCESS_CONFIG_PROCESS_COLLECTION_ENABLED=true`. The other keys do not exist.",
+          "ja": "Live Processes は、`datadog.yaml` の `process_config` セクションにある `process_collection` の下で `enabled: true` を設定し、Agent を再起動すると有効になります。同じ設定の環境変数は `DD_PROCESS_CONFIG_PROCESS_COLLECTION_ENABLED=true` です。ほかの選択肢のキーは存在しません。",
+          "pt": "O Live Processes é habilitado definindo `enabled: true` em `process_collection`, dentro da seção `process_config` do `datadog.yaml`, e reiniciando o Agent. A variável de ambiente equivalente é `DD_PROCESS_CONFIG_PROCESS_COLLECTION_ENABLED=true`. As outras chaves não existem."
         }
       },
       {
@@ -10272,52 +10272,52 @@
       {
         "id": "22",
         "question": {
-          "en": "What happens if you run `datadog-agent check` without specifying an integration name?",
-          "ja": "インテグレーション名を指定せずに`datadog-agent check`を実行するとどうなりますか?",
-          "pt": "O que acontece se você executar `datadog-agent check` sem especificar o nome de uma integration?"
+          "en": "What happens if you run `datadog-agent check` without specifying a check name?",
+          "ja": "チェック名を指定せずに `datadog-agent check` を実行するとどうなりますか?",
+          "pt": "O que acontece se você executar `datadog-agent check` sem especificar o nome de um check?"
         },
         "options": [
           {
             "id": "A",
             "text": {
-              "en": "It checks all integrations.",
-              "ja": "すべてのインテグレーションをチェックします。",
-              "pt": "Ele verifica todas as integrations."
+              "en": "It runs every configured check.",
+              "ja": "設定済みのすべてのチェックを実行する。",
+              "pt": "Executa todos os checks configurados."
             },
             "isCorrect": false
           },
           {
             "id": "B",
             "text": {
-              "en": "It checks the health of the Agent.",
-              "ja": "エージェントの状態をチェックします。",
-              "pt": "Ele verifica a saúde do Agent."
+              "en": "It shows the status of the Agent.",
+              "ja": "Agent のステータスを表示する。",
+              "pt": "Mostra o status do Agent."
             },
             "isCorrect": false
           },
           {
             "id": "C",
             "text": {
-              "en": "it errors and asks for a name.",
-              "ja": "エラーが発生し、名前を尋ねられます。",
-              "pt": "Ele gera um erro e pede um nome."
+              "en": "It shows the help for the `check` command and runs no check.",
+              "ja": "`check` コマンドのヘルプを表示し、チェックは実行しない。",
+              "pt": "Mostra a ajuda do comando `check` e não executa nenhum check."
             },
             "isCorrect": true
           },
           {
             "id": "D",
             "text": {
-              "en": "It deletes the config.",
-              "ja": "設定を削除します。",
-              "pt": "Ele exclui a configuração."
+              "en": "It deletes the check configuration.",
+              "ja": "チェックの設定を削除する。",
+              "pt": "Apaga a configuração do check."
             },
             "isCorrect": false
           }
         ],
         "explanation": {
-          "en": "The `check` command requires a target integration name as an argument.",
-          "ja": "`check`コマンドには、引数としてターゲットインテグレーション名が必要です。",
-          "pt": "O comando `check` exige o nome de uma integration de destino como argumento."
+          "en": "`check` needs the name of the check to run, for example `datadog-agent check cpu`. When no name is given, the Agent prints the help for the `check` command and returns without running any check. It does not prompt for a name. To see the status of all checks, use `datadog-agent status`.",
+          "ja": "`check` には実行するチェックの名前が必要です（例：`datadog-agent check cpu`）。名前を指定しないと、Agent は `check` コマンドのヘルプを表示し、チェックを実行せずに終了します。名前の入力を求められることはありません。すべてのチェックの状態を見るには `datadog-agent status` を使います。",
+          "pt": "O `check` precisa do nome do check a executar, por exemplo `datadog-agent check cpu`. Sem um nome, o Agent mostra a ajuda do comando `check` e termina sem executar nenhum check. Ele não pede o nome. Para ver o status de todos os checks, use `datadog-agent status`."
         }
       },
       {
@@ -12312,9 +12312,9 @@
       {
         "id": "62",
         "question": {
-          "en": "You want to compare the current value of a metric with the value from exactly one week ago. Which function helps with this?",
-          "ja": "メトリクスの現在の値をちょうど 1 週間前の値と比較したいとします。どの機能がこれに役立ちますか?",
-          "pt": "Você quer comparar o valor atual de uma metric com o valor de exatamente uma semana atrás. Qual função ajuda nisso?"
+          "en": "You want to compare a metric with its own values from an earlier period by passing the offset as a number of seconds (for example, `-604800` for one week). Which Datadog function takes an arbitrary offset in seconds?",
+          "ja": "メトリクスを、オフセットを秒数で指定して（たとえば1週間なら `-604800`）過去の自分自身の値と比較したいと考えています。任意の秒数のオフセットを受け取る Datadog の関数はどれですか?",
+          "pt": "Você quer comparar uma metric com os próprios valores de um período anterior, informando o deslocamento em segundos (por exemplo, `-604800` para uma semana). Qual função do Datadog aceita um deslocamento arbitrário em segundos?"
         },
         "options": [
           {
@@ -12347,17 +12347,17 @@
           {
             "id": "D",
             "text": {
-              "en": "`ago()`",
-              "ja": "`ago()`",
-              "pt": "`ago()`"
+              "en": "`calendar_shift()`",
+              "ja": "`calendar_shift()`",
+              "pt": "`calendar_shift()`"
             },
             "isCorrect": false
           }
         ],
         "explanation": {
-          "en": "`timeshift(my.metric, -604800)` shifts the metric by one week (in seconds).",
-          "ja": "`timeshift(my.metric, -604800)` はメトリクスを 1 週間 (秒単位) シフトします。",
-          "pt": "`timeshift(my.metric, -604800)` desloca a metric em uma semana (em segundos)."
+          "en": "`timeshift(<METRIC>{*}, -<TIME_IN_SECOND>)` graphs values from an arbitrary number of seconds before the current timestamp, so `timeshift(my.metric{*}, -604800)` shows the values from 7 days earlier. `week_before()` also shows values from 7 days earlier, but it takes no offset and is deprecated. `calendar_shift()` takes a calendar string such as `\"-7d\"` or `\"-1mo\"`, not a number of seconds. `diff()` calculates the difference between consecutive intervals.",
+          "ja": "`timeshift(<METRIC>{*}, -<TIME_IN_SECOND>)` は、現在から任意の秒数だけ前の値を表示します。たとえば `timeshift(my.metric{*}, -604800)` は7日前の値を表示します。`week_before()` も7日前の値を表示しますが、オフセットは指定できず、非推奨です。`calendar_shift()` は秒数ではなく、`\"-7d\"` や `\"-1mo\"` のような暦の文字列を受け取ります。`diff()` は連続する間隔どうしの差を計算します。",
+          "pt": "`timeshift(<METRIC>{*}, -<TIME_IN_SECOND>)` mostra os valores de um número arbitrário de segundos antes do timestamp atual, então `timeshift(my.metric{*}, -604800)` mostra os valores de 7 dias antes. `week_before()` também mostra os valores de 7 dias antes, mas não aceita deslocamento e está deprecated. `calendar_shift()` aceita uma string de calendário como `\"-7d\"` ou `\"-1mo\"`, e não um número de segundos. `diff()` calcula a diferença entre intervalos consecutivos."
         }
       },
       {
@@ -13332,9 +13332,9 @@
       {
         "id": "82",
         "question": {
-          "en": "Which query modifier allows you to calculate the difference between consecutive data points in a Datadog metric query?",
-          "ja": "Datadog メトリクス クエリ内の連続するデータ ポイント間の差異を計算できるクエリ修飾子はどれですか?",
-          "pt": "Qual query modifier permite calcular a diferença entre pontos de dados consecutivos em uma query de metric do Datadog?"
+          "en": "Which Datadog metric query function calculates the difference between consecutive time intervals, whether that difference is positive or negative?",
+          "ja": "Datadog のメトリクスクエリで、連続する時間間隔の差を、正負にかかわらず計算する関数はどれですか?",
+          "pt": "Qual função de query de metrics do Datadog calcula a diferença entre intervalos de tempo consecutivos, seja essa diferença positiva ou negativa?"
         },
         "options": [
           {
@@ -13349,35 +13349,35 @@
           {
             "id": "B",
             "text": {
-              "en": "`delta()`",
-              "ja": "`delta()`",
-              "pt": "`delta()`"
+              "en": "`monotonic_diff()`",
+              "ja": "`monotonic_diff()`",
+              "pt": "`monotonic_diff()`"
             },
             "isCorrect": false
           },
           {
             "id": "C",
             "text": {
-              "en": "`monotonic_difference()`",
-              "ja": "`monotonic_difference()`",
-              "pt": "`monotonic_difference()`"
+              "en": "`derivative()`",
+              "ja": "`derivative()`",
+              "pt": "`derivative()`"
             },
             "isCorrect": false
           },
           {
             "id": "D",
             "text": {
-              "en": "`derivative()`",
-              "ja": "`derivative()`",
-              "pt": "`derivative()`"
+              "en": "`diff()`",
+              "ja": "`diff()`",
+              "pt": "`diff()`"
             },
             "isCorrect": true
           }
         ],
         "explanation": {
-          "en": "`derivative()` computes the per-second rate of change of a metric, useful for monotonically increasing counters.",
-          "ja": "`derivative()` はメトリクスの 1 秒あたりの変化率を計算します。これはカウンターを単調に増加させる場合に役立ちます。",
-          "pt": "`derivative()` calcula a taxa de variação por segundo de uma metric, útil para counters que só aumentam (monotonically increasing)."
+          "en": "`diff()` calculates the difference between consecutive intervals of a metric (\"Graph the delta of the metric\"). `monotonic_diff()` works like `diff()` but keeps only positive deltas. `derivative()` divides the difference by the elapsed time (diff/dt), so it returns a rate of change rather than a plain difference. `abs()` returns the absolute value of each point.",
+          "ja": "`diff()` は、メトリクスの連続する間隔どうしの差を計算します（\"Graph the delta of the metric\"）。`monotonic_diff()` は `diff()` と同じですが、差が正の場合だけを残します。`derivative()` は差を経過時間で割る（diff/dt）ため、単純な差ではなく変化率を返します。`abs()` は各データポイントの絶対値を返します。",
+          "pt": "`diff()` calcula a diferença entre intervalos consecutivos de uma metric (\"Graph the delta of the metric\"). `monotonic_diff()` funciona como `diff()`, mas mantém apenas os deltas positivos. `derivative()` divide a diferença pelo tempo decorrido (diff/dt), então retorna uma taxa de variação, e não uma diferença simples. `abs()` retorna o valor absoluto de cada ponto."
         }
       },
       {
@@ -20588,52 +20588,52 @@
       {
         "id": "44",
         "question": {
-          "en": "You send a metric with a timestamp that is exactly 1 hour in the past. Will Datadog accept it?",
-          "ja": "ちょうど 1 時間前のタイムスタンプを持つメトリクスを送信します。Datadog はそれを受け入れますか?",
-          "pt": "Você envia uma metric com um timestamp exatamente 1 hora no passado. O Datadog vai aceitá-la?"
+          "en": "You submit a custom gauge metric through the API with a timestamp 61 minutes in the past. Historical Metrics Ingestion is not enabled for this metric. Will Datadog ingest the point?",
+          "ja": "API でカスタムのゲージメトリクスを、61分前のタイムスタンプで送信しました。このメトリクスでは Historical Metrics Ingestion を有効にしていません。Datadog はこのデータポイントを取り込みますか?",
+          "pt": "Você envia uma custom metric do tipo gauge pela API com um timestamp de 61 minutos atrás. O Historical Metrics Ingestion não está habilitado para essa metric. O Datadog vai ingerir o ponto?"
         },
         "options": [
           {
             "id": "A",
             "text": {
-              "en": "Yes.",
-              "ja": "はい。",
-              "pt": "Sim."
-            },
-            "isCorrect": true
-          },
-          {
-            "id": "B",
-            "text": {
-              "en": "No.",
-              "ja": "いいえ。",
-              "pt": "Não."
+              "en": "Yes. Datadog accepts points of any age.",
+              "ja": "はい。Datadog はどれだけ古いデータポイントも受け付ける。",
+              "pt": "Sim. O Datadog aceita pontos de qualquer idade."
             },
             "isCorrect": false
           },
           {
+            "id": "B",
+            "text": {
+              "en": "No. Points older than one hour are not ingested unless Historical Metrics Ingestion is enabled.",
+              "ja": "いいえ。Historical Metrics Ingestion を有効にしない限り、1時間より古いデータポイントは取り込まれない。",
+              "pt": "Não. Pontos com mais de uma hora não são ingeridos, a menos que o Historical Metrics Ingestion esteja habilitado."
+            },
+            "isCorrect": true
+          },
+          {
             "id": "C",
             "text": {
-              "en": "Only if the \"late_data\" flag is on.",
-              "ja": "「late_data」フラグがオンの場合のみ。",
-              "pt": "Somente se a flag \"late_data\" estiver ativada."
+              "en": "Yes, but only if the `late_data` flag is set in the payload.",
+              "ja": "はい。ただしペイロードに `late_data` フラグを付けた場合に限る。",
+              "pt": "Sim, mas apenas se a flag `late_data` estiver definida no payload."
             },
             "isCorrect": false
           },
           {
             "id": "D",
             "text": {
-              "en": "It will be moved to the current time.",
-              "ja": "現在の時刻に移動されます。",
-              "pt": "Ela será movida para o horário atual."
+              "en": "Yes, but Datadog changes its timestamp to the current time.",
+              "ja": "はい。ただし Datadog がタイムスタンプを現在時刻に書き換える。",
+              "pt": "Sim, mas o Datadog altera o timestamp para o horário atual."
             },
             "isCorrect": false
           }
         ],
         "explanation": {
-          "en": "Datadog allows for a certain amount of \"back-filled\" data, usually within several hours, though UI performance may vary.",
-          "ja": "Datadog では、UI のパフォーマンスは異なる場合がありますが、通常は数時間以内に一定量の「バックフィル」データを許可します。",
-          "pt": "O Datadog permite uma certa quantidade de dados \"retroativos\" (back-filled), geralmente dentro de várias horas, embora a performance da UI possa variar."
+          "en": "The metrics API states that timestamps \"cannot be more than ten minutes in the future or more than one hour in the past.\" Without Historical Metrics Ingestion, values older than one hour from submission are not ingested, and Datadog does not move them to the current time. To send older values, enable Historical Metrics Ingestion for the metric in the Metrics Catalog; it supports counts, rates, and gauges. There is no `late_data` flag.",
+          "ja": "メトリクス API では、タイムスタンプは \"cannot be more than ten minutes in the future or more than one hour in the past\"（未来は10分まで、過去は1時間まで）とされています。Historical Metrics Ingestion を有効にしていなければ、送信時点から1時間より古い値は取り込まれず、現在時刻に書き換えられることもありません。古い値を送るには、Metrics Catalog でそのメトリクスの Historical Metrics Ingestion を有効にします（対象は count、rate、gauge）。`late_data` というフラグはありません。",
+          "pt": "A API de metrics diz que os timestamps \"cannot be more than ten minutes in the future or more than one hour in the past.\" Sem o Historical Metrics Ingestion, valores com mais de uma hora desde o envio não são ingeridos, e o Datadog não os move para o horário atual. Para enviar valores mais antigos, habilite o Historical Metrics Ingestion para a metric no Metrics Catalog; ele suporta counts, rates e gauges. Não existe flag `late_data`."
         }
       },
       {
@@ -26103,9 +26103,9 @@
       {
         "id": "62",
         "question": {
-          "en": "You want to see the \"Change\" in error rate compared to 24 hours ago. Which function?",
-          "ja": "24 時間前と比較したエラー率の「変化」を確認したいとします。どの機能ですか?",
-          "pt": "Você quer ver a \"variação\" (Change) na taxa de erros em comparação com 24 horas atrás. Qual função?"
+          "en": "You are creating a metric monitor of the Change Alert type. Which function in the monitor query compares the current value with the value from one day ago and returns the absolute change?",
+          "ja": "Change Alert タイプのメトリクスモニターを作成しています。モニタークエリの中で、現在の値と1日前の値を比べて、その絶対的な変化量を返す関数はどれですか?",
+          "pt": "Você está criando um metric monitor do tipo Change Alert. Qual função na query do monitor compara o valor atual com o valor de um dia antes e retorna a variação absoluta?"
         },
         "options": [
           {
@@ -26146,9 +26146,9 @@
           }
         ],
         "explanation": {
-          "en": "`change()` calculates the delta between the current value and a point in the past.",
-          "ja": "`change()` は、現在の値と過去の時点の差分を計算します。",
-          "pt": "`change()` calcula o delta entre o valor atual e um ponto no passado."
+          "en": "A Change Alert query uses the form `change_aggr(time_aggr(time_window), timeshift):space_aggr:metric{tags} operator #`, where `change_aggr` is `change` or `pct_change`. For example, `change(avg(last_5m),1d_ago):avg:my.metric{*} > 100` alerts on the absolute change compared with one day ago. `pct_change()` returns the relative (%) change instead. `diff()` and `timeshift()` are graph functions: `diff()` calculates the difference between consecutive intervals, and `timeshift()` shifts a series back in time.",
+          "ja": "Change Alert のクエリは `change_aggr(time_aggr(time_window), timeshift):space_aggr:metric{tags} operator #` という形式で、`change_aggr` には `change` か `pct_change` を指定します。たとえば `change(avg(last_5m),1d_ago):avg:my.metric{*} > 100` は、1日前と比べた絶対的な変化量でアラートを出します。`pct_change()` は相対的な変化（%）を返します。`diff()` と `timeshift()` はグラフ用の関数で、`diff()` は連続する間隔どうしの差を計算し、`timeshift()` は時系列を過去にずらします。",
+          "pt": "Uma query de Change Alert usa o formato `change_aggr(time_aggr(time_window), timeshift):space_aggr:metric{tags} operator #`, em que `change_aggr` é `change` ou `pct_change`. Por exemplo, `change(avg(last_5m),1d_ago):avg:my.metric{*} > 100` alerta sobre a variação absoluta em relação a um dia antes. `pct_change()` retorna a variação relativa (%). `diff()` e `timeshift()` são funções de gráfico: `diff()` calcula a diferença entre intervalos consecutivos, e `timeshift()` desloca uma série para trás no tempo."
         }
       },
       {
