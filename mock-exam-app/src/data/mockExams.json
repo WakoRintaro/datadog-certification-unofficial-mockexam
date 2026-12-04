@@ -20843,9 +20843,9 @@
       {
         "id": "49",
         "question": {
-          "en": "You want to track the resource usage of the Agent process itself (e.g., how much CPU and memory the Agent is using) over time on a dashboard. Which approach works?",
-          "ja": "Agent プロセス自体のリソース使用量 (Agent が使用している CPU やメモリの量など) を、ダッシュボードで時系列に追跡したいと考えています。有効な方法はどれですか?",
-          "pt": "Você quer acompanhar ao longo do tempo, em um dashboard, o uso de recursos do próprio processo do Agent (por exemplo, quanta CPU e memória o Agent está usando). Qual abordagem funciona?"
+          "en": "You want to graph the CPU and memory usage of the Agent process itself over time on a dashboard, using metrics collected by an Agent check (integration). What should you do?",
+          "ja": "Agent プロセス自体の CPU・メモリ使用量を、Agent のチェック (インテグレーション) が収集するメトリクスを使って、ダッシュボードで時系列にグラフ化したいと考えています。どうすればよいですか?",
+          "pt": "Você quer exibir em um dashboard, ao longo do tempo, o uso de CPU e memória do próprio processo do Agent, usando metrics coletadas por um check (integration) do Agent. O que você deve fazer?"
         },
         "options": [
           {
@@ -20886,9 +20886,9 @@
           }
         ],
         "explanation": {
-          "en": "The Agent is an ordinary process on the host, so the Process check can monitor it like any other process and report metrics such as `system.processes.cpu.pct` and `system.processes.mem.rss`, tagged with `process_name`. `datadog-agent status` shows a point-in-time snapshot of the Agent's state, not resource usage over time, and `datadog-agent runtime` and `datadog-agent health` do not report the Agent's CPU or memory usage.",
-          "ja": "Agent はホスト上の通常のプロセスなので、Process チェックで他のプロセスと同じように監視でき、`process_name` タグ付きの `system.processes.cpu.pct` や `system.processes.mem.rss` などのメトリクスを送信できます。`datadog-agent status` は Agent の状態をその時点で表示するもので、リソース使用量を時系列で追跡するものではありません。また `datadog-agent runtime` や `datadog-agent health` は Agent の CPU やメモリの使用量を表示しません。",
-          "pt": "O Agent é um processo comum no host, então o Process check pode monitorá-lo como qualquer outro processo e enviar metrics como `system.processes.cpu.pct` e `system.processes.mem.rss`, com a tag `process_name`. O `datadog-agent status` mostra um retrato pontual do estado do Agent, não o uso de recursos ao longo do tempo, e `datadog-agent runtime` e `datadog-agent health` não informam o uso de CPU ou memória do Agent."
+          "en": "The Process check can collect resource usage metrics for specific processes running on the host, including the Agent process. It reports metrics such as `system.processes.cpu.pct` and `system.processes.mem.rss`, tagged with `process_name`. `datadog-agent status` shows the Agent's state and running checks, and `datadog-agent health` shows its current health; neither is meant for tracking process-level CPU and memory usage over time. `datadog-agent runtime` is not a valid Agent CLI subcommand.",
+          "ja": "Process チェックは、Agent プロセスを含め、ホスト上で動いている特定のプロセスのリソース使用量メトリクスを収集できます。`process_name` タグ付きで、`system.processes.cpu.pct` や `system.processes.mem.rss` などのメトリクスを送信します。`datadog-agent status` は Agent の状態や実行中のチェックを、`datadog-agent health` は現在のヘルス状態を表示するコマンドで、どちらもプロセス単位の CPU・メモリ使用量を時系列で追跡するためのものではありません。`datadog-agent runtime` は Agent CLI に存在しないサブコマンドです。",
+          "pt": "O Process check pode coletar metrics de uso de recursos de processos específicos em execução no host, incluindo o processo do Agent. Ele envia metrics como `system.processes.cpu.pct` e `system.processes.mem.rss`, com a tag `process_name`. O `datadog-agent status` mostra o estado do Agent e os checks em execução, e o `datadog-agent health` mostra a saúde atual do Agent; nenhum dos dois serve para acompanhar ao longo do tempo o uso de CPU e memória por processo. `datadog-agent runtime` não é um subcomando válido da CLI do Agent."
         }
       },
       {
