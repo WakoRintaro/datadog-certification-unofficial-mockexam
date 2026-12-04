@@ -21659,9 +21659,9 @@
       {
         "id": "65",
         "question": {
-          "en": "Which widget is used to display a specific \"Metric Value\" compared to a threshold on a circular gauge?",
-          "ja": "円形ゲージのしきい値と比較して特定の「メトリック値」を表示するために使用されるウィジェットはどれですか?",
-          "pt": "Qual widget é usado para exibir um \"Metric Value\" específico comparado a um threshold em um medidor circular?"
+          "en": "You want to show the current value of a single metric as a large number on a dashboard, with its background turning green, yellow, or red depending on whether the value crosses thresholds you set. Which widget should you use?",
+          "ja": "ダッシュボードで、1つのメトリクスの値を大きな数字で表示し、設定したしきい値に応じて背景色を緑・黄・赤に変えたいと考えています。どのウィジェットを使用すべきですか?",
+          "pt": "Você quer mostrar em um dashboard o valor atual de uma única metric como um número grande, com o fundo ficando verde, amarelo ou vermelho conforme o valor ultrapassa os thresholds que você definiu. Qual widget você deve usar?"
         },
         "options": [
           {
@@ -21671,16 +21671,16 @@
               "ja": "クエリ値",
               "pt": "Query Value"
             },
-            "isCorrect": false
+            "isCorrect": true
           },
           {
             "id": "B",
             "text": {
-              "en": "Gauge Widget",
-              "ja": "ゲージウィジェット",
-              "pt": "Gauge Widget"
+              "en": "Change",
+              "ja": "Change",
+              "pt": "Change"
             },
-            "isCorrect": true
+            "isCorrect": false
           },
           {
             "id": "C",
@@ -21702,9 +21702,9 @@
           }
         ],
         "explanation": {
-          "en": "The Gauge widget is designed for a \"thermometer\" or \"dial\" style view of a value relative to a max/threshold.",
-          "ja": "ゲージ ウィジェットは、最大/しきい値に対する相対値の「温度計」または「ダイヤル」スタイルのビュー用に設計されています。",
-          "pt": "O widget Gauge foi projetado para uma visualização no estilo \"termômetro\" ou \"mostrador\" de um valor em relação a um máximo/threshold."
+          "en": "The Query Value widget displays a single value from a metric, APM, or log query. It supports conditional formatting, so you can change the background or text color based on thresholds you set, for example green, yellow, and red for different value ranges. Change shows how a value has changed compared to an earlier period, Timeseries shows how values evolve over time, and Heatmap shows the distribution of values across many sources over time. Datadog has no Gauge widget; \"gauge\" is a metric type, not a widget.",
+          "ja": "Query Value ウィジェットは、メトリクス・APM・ログのクエリ結果を1つの数値として表示します。条件付き書式に対応しており、設定したしきい値に応じて背景色や文字色を変えられます。たとえば、値の範囲に応じて緑・黄・赤に色分けできます。Change は過去の期間と比べた値の変化を、Timeseries は値の時間的な推移を、Heatmap は多数のソースにわたる値の分布の推移を表示します。Datadog に Gauge ウィジェットはありません。「gauge」はメトリクスの種類の名前で、ウィジェットではありません。",
+          "pt": "O widget Query Value mostra um único valor de uma query de metric, APM ou logs. Ele tem formatação condicional, então você pode mudar a cor do fundo ou do texto com base nos thresholds que definiu, por exemplo verde, amarelo e vermelho para diferentes faixas de valor. O Change mostra como um valor mudou em relação a um período anterior, o Timeseries mostra a evolução dos valores ao longo do tempo e o Heatmap mostra a distribuição dos valores de muitas fontes ao longo do tempo. O Datadog não tem um widget Gauge; \"gauge\" é um tipo de metric, não um widget."
         }
       },
       {
