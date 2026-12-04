@@ -6797,52 +6797,52 @@
       {
         "id": "44",
         "question": {
-          "en": "Which metric type is \"monotonic\"?",
-          "ja": "どのメトリック タイプが「単調」ですか?",
-          "pt": "Qual tipo de metric é \"monotônico\" (monotonic)?"
+          "en": "In a custom Agent check, which submission method tracks a raw counter that only ever increases and submits the difference between successive samples?",
+          "ja": "カスタム Agent チェックで、増え続けるだけの生のカウンターを追跡し、連続するサンプルの差を送信するメソッドはどれですか?",
+          "pt": "Em um custom Agent check, qual método de envio acompanha um counter bruto que só aumenta e envia a diferença entre amostras sucessivas?"
         },
         "options": [
           {
             "id": "A",
             "text": {
-              "en": "Gauge",
-              "ja": "ゲージ",
-              "pt": "Gauge"
+              "en": "`self.gauge()`",
+              "ja": "`self.gauge()`",
+              "pt": "`self.gauge()`"
             },
             "isCorrect": false
           },
           {
             "id": "B",
             "text": {
-              "en": "Histogram",
-              "ja": "ヒストグラム",
-              "pt": "Histogram"
+              "en": "`self.count()`",
+              "ja": "`self.count()`",
+              "pt": "`self.count()`"
             },
             "isCorrect": false
           },
           {
             "id": "C",
             "text": {
-              "en": "Count (when interpreted as a rate)",
-              "ja": "カウント (レートとして解釈される場合)",
-              "pt": "Count (quando interpretado como um rate)"
+              "en": "`self.monotonic_count()`",
+              "ja": "`self.monotonic_count()`",
+              "pt": "`self.monotonic_count()`"
             },
             "isCorrect": true
           },
           {
             "id": "D",
             "text": {
-              "en": "None of them",
-              "ja": "どれも",
-              "pt": "Nenhum deles"
+              "en": "`self.rate()`",
+              "ja": "`self.rate()`",
+              "pt": "`self.rate()`"
             },
             "isCorrect": false
           }
         ],
         "explanation": {
-          "en": "A monotonic counter is one that only ever increases. In Datadog, applying a rate or delta function to an increasing counter is a common way to calculate throughput.",
-          "ja": "単調カウンターとは、増加するだけのカウンターです。Datadog では、増加するカウンターにレート関数またはデルタ関数を適用することがスループットを計算する一般的な方法です。",
-          "pt": "Um counter monotônico é aquele que apenas aumenta. No Datadog, aplicar uma função de rate ou delta a um counter crescente é uma forma comum de calcular o throughput."
+          "en": "`monotonic_count()` is used to track a raw COUNT metric that always increases. The Agent calculates the delta between submissions and sends it as a COUNT; for example, samples 2, 3, 6, 7 in one interval send 5 (7 - 2). A sample lower than the previous one is ignored, because it usually means the counter was reset. `count()` submits the number of events itself, `gauge()` submits the current value, and `rate()` submits the per-second change between samples.",
+          "ja": "`monotonic_count()` は、常に増え続ける生の COUNT メトリクスを追跡するためのメソッドです。Agent は送信どうしの差を計算し、COUNT として送ります。たとえば1つの間隔で 2、3、6、7 を送ると、5（7 - 2）が送信されます。前の値より小さいサンプルは、カウンターがリセットされたことを示すことが多いため無視されます。`count()` はイベントの数そのものを、`gauge()` は現在の値を、`rate()` はサンプル間の1秒あたりの変化を送信します。",
+          "pt": "`monotonic_count()` é usado para acompanhar uma metric COUNT bruta que sempre aumenta. O Agent calcula o delta entre os envios e o envia como COUNT; por exemplo, as amostras 2, 3, 6, 7 em um intervalo enviam 5 (7 - 2). Uma amostra menor que a anterior é ignorada, pois normalmente indica que o counter foi resetado. `count()` envia o próprio número de eventos, `gauge()` envia o valor atual, e `rate()` envia a variação por segundo entre as amostras."
         }
       },
       {
@@ -12465,52 +12465,52 @@
       {
         "id": "65",
         "question": {
-          "en": "Which widget is used to display a single, specific event from the Event Stream?",
-          "ja": "イベント ストリームからの単一の特定のイベントを表示するために使用されるウィジェットはどれですか?",
-          "pt": "Qual widget é usado para exibir um evento único e específico do Event Stream?"
+          "en": "Which dashboard widget can show events from the Events Explorer as a list?",
+          "ja": "Events Explorer のイベントを一覧として表示できるダッシュボードのウィジェットはどれですか?",
+          "pt": "Qual widget de dashboard pode mostrar eventos do Events Explorer como uma lista?"
         },
         "options": [
           {
             "id": "A",
             "text": {
-              "en": "Event Stream Widget",
-              "ja": "イベントストリームウィジェット",
-              "pt": "Event Stream Widget"
+              "en": "List widget with the Events data source",
+              "ja": "データソースを Events にした List widget",
+              "pt": "List widget com a fonte de dados Events"
             },
             "isCorrect": true
           },
           {
             "id": "B",
             "text": {
-              "en": "Event Timeline Widget",
-              "ja": "イベントタイムラインウィジェット",
-              "pt": "Event Timeline Widget"
+              "en": "Note widget",
+              "ja": "Note widget",
+              "pt": "Note widget"
             },
             "isCorrect": false
           },
           {
             "id": "C",
             "text": {
-              "en": "Note Widget",
-              "ja": "メモウィジェット",
-              "pt": "Note Widget"
+              "en": "Check Status widget",
+              "ja": "Check Status widget",
+              "pt": "Check Status widget"
             },
             "isCorrect": false
           },
           {
             "id": "D",
             "text": {
-              "en": "Check Status Widget",
-              "ja": "ステータス確認ウィジェット",
-              "pt": "Check Status Widget"
+              "en": "Query Value widget",
+              "ja": "Query Value widget",
+              "pt": "Query Value widget"
             },
             "isCorrect": false
           }
         ],
         "explanation": {
-          "en": "The Event Stream widget filters and displays events from the account's history.",
-          "ja": "イベント ストリーム ウィジェットは、アカウントの履歴からイベントをフィルターして表示します。",
-          "pt": "O widget Event Stream filtra e exibe eventos do histórico da conta."
+          "en": "The List widget supports the Events data source and shows the events that match your search query; the older Event Stream widget is now provided through the List widget. The Note widget shows text you write, the Check Status widget shows the status of a service check, and Query Value shows a single number.",
+          "ja": "List widget はデータソースとして Events を選べ、検索クエリに一致するイベントを一覧で表示します。以前の Event Stream ウィジェットは、現在は List widget で提供されています。Note ウィジェットは自分で書いたテキストを、Check Status ウィジェットはサービスチェックの状態を、Query Value は1つの数値を表示します。",
+          "pt": "O List widget suporta a fonte de dados Events e mostra os eventos que correspondem à sua query de busca; o antigo Event Stream widget agora é oferecido pelo List widget. O Note widget mostra um texto que você escreve, o Check Status widget mostra o status de um service check, e o Query Value mostra um único número."
         }
       },
       {
@@ -18337,52 +18337,52 @@
       {
         "id": "90",
         "question": {
-          "en": "Which APM feature allows you to define business-logic rules on spans (e.g., \"alert if payment_type is null\")?",
-          "ja": "スパンに関するビジネス ロジック ルール (たとえば、「payment_type が null の場合に警告する」) を定義できる APM 機能はどれですか?",
-          "pt": "Qual recurso do APM permite definir regras de lógica de negócio em spans (por exemplo, \"alertar se payment_type for nulo\")?"
+          "en": "You want to be alerted when spans match a business rule, for example payment spans that are missing the `payment_type` attribute. Which monitor type lets you write a search query on span tags and attributes and alert on the matching spans?",
+          "ja": "ビジネスルールに合うスパンがあったときにアラートを受け取りたいと考えています（例：`payment_type` 属性がない決済のスパン）。スパンのタグや属性に対する検索クエリを書き、一致したスパンに対してアラートを出せるモニタータイプはどれですか?",
+          "pt": "Você quer ser alertado quando spans corresponderem a uma regra de negócio, por exemplo spans de pagamento sem o atributo `payment_type`. Qual tipo de monitor permite escrever uma query de busca sobre tags e atributos de spans e alertar sobre os spans correspondentes?"
         },
         "options": [
           {
             "id": "A",
             "text": {
-              "en": "Log Pipelines.",
-              "ja": "ログ パイプライン (Log Pipelines)。",
-              "pt": "Log Pipelines."
+              "en": "APM Metrics monitor",
+              "ja": "APM Metrics monitor",
+              "pt": "APM Metrics monitor"
             },
             "isCorrect": false
           },
           {
             "id": "B",
             "text": {
-              "en": "Span Tags and Custom Monitors on those tags.",
-              "ja": "スパンタグとそれらのタグのカスタムモニター。",
-              "pt": "Span Tags e Custom Monitors sobre essas tags."
+              "en": "Log monitor",
+              "ja": "Log monitor",
+              "pt": "Log monitor"
             },
             "isCorrect": false
           },
           {
             "id": "C",
             "text": {
-              "en": "APM Monitors.",
-              "ja": "APM モニター。",
-              "pt": "APM Monitors."
+              "en": "Trace Analytics monitor",
+              "ja": "Trace Analytics monitor",
+              "pt": "Trace Analytics monitor"
             },
             "isCorrect": true
           },
           {
             "id": "D",
             "text": {
-              "en": "Trace Search & Analytics.",
-              "ja": "トレース検索と分析。",
-              "pt": "Trace Search & Analytics."
+              "en": "Host monitor",
+              "ja": "Host monitor",
+              "pt": "Host monitor"
             },
             "isCorrect": false
           }
         ],
         "explanation": {
-          "en": "APM Monitors allow you to set thresholds on APM metrics (like error rate, p95 latency) at the service/resource/custom tag level.",
-          "ja": "APM モニターを使用すると、サービス/リソース/カスタム タグ レベルで APM メトリクス (エラー率、p95 レイテンシーなど) のしきい値を設定できます。",
-          "pt": "Os APM Monitors permitem definir thresholds em metrics de APM (como error rate e latência p95) no nível de service/resource/custom tag."
+          "en": "APM monitors come in two types. A Trace Analytics monitor uses a search query with the same logic as trace search, so you can filter spans by tags and attributes and alert on their count, a facet, or a measure. An APM Metrics monitor alerts on APM metrics such as hits, errors, and latency per service or resource; it cannot filter by arbitrary span attributes. Note that Trace Analytics monitors evaluate only spans kept by custom retention filters. Log monitors evaluate logs, and Host monitors check whether hosts report to Datadog.",
+          "ja": "APM モニターには2種類あります。Trace Analytics monitor はトレース検索と同じ書き方の検索クエリを使うため、スパンをタグや属性で絞り込み、その件数・ファセット・メジャーでアラートを出せます。APM Metrics monitor はサービスやリソースごとのヒット数、エラー、レイテンシなどの APM メトリクスでアラートを出すもので、任意のスパン属性では絞り込めません。なお、Trace Analytics monitor が評価するのは、カスタムの保持フィルターで保持されたスパンだけです。Log monitor はログを、Host monitor はホストが Datadog にデータを送っているかを監視します。",
+          "pt": "Existem dois tipos de APM monitor. O Trace Analytics monitor usa uma query de busca com a mesma lógica do trace search, então você pode filtrar spans por tags e atributos e alertar pela contagem, por uma facet ou por uma measure. O APM Metrics monitor alerta sobre APM metrics como hits, errors e latency por service ou resource; ele não filtra por atributos arbitrários de spans. Observe que os Trace Analytics monitors avaliam apenas spans mantidos por custom retention filters. Log monitors avaliam logs, e Host monitors verificam se os hosts estão enviando dados ao Datadog."
         }
       }
     ]
@@ -21404,52 +21404,52 @@
       {
         "id": "60",
         "question": {
-          "en": "Which dashboard widget is best for showing a \"Live Stream\" of individual logs as they arrive?",
-          "ja": "個々のログが到着したときにその「ライブ ストリーム」を表示するには、どのダッシュボード ウィジェットが最適ですか?",
-          "pt": "Qual widget de dashboard é o melhor para mostrar um \"Live Stream\" de logs individuais à medida que chegam?"
+          "en": "Which dashboard widget lets you show individual log events as a list?",
+          "ja": "ダッシュボードで、個々のログイベントを一覧として表示できるウィジェットはどれですか?",
+          "pt": "Qual widget de dashboard permite mostrar eventos de log individuais como uma lista?"
         },
         "options": [
           {
             "id": "A",
             "text": {
-              "en": "Event Stream",
-              "ja": "イベントストリーム",
-              "pt": "Event Stream"
+              "en": "Query Value widget",
+              "ja": "Query Value widget",
+              "pt": "Query Value widget"
             },
             "isCorrect": false
           },
           {
             "id": "B",
             "text": {
-              "en": "Log Stream",
-              "ja": "ログストリーム",
-              "pt": "Log Stream"
+              "en": "List widget with the Logs data source",
+              "ja": "データソースを Logs にした List widget",
+              "pt": "List widget com a fonte de dados Logs"
             },
             "isCorrect": true
           },
           {
             "id": "C",
             "text": {
-              "en": "Timeseries",
-              "ja": "時系列",
-              "pt": "Timeseries"
+              "en": "Timeseries widget",
+              "ja": "Timeseries widget",
+              "pt": "Timeseries widget"
             },
             "isCorrect": false
           },
           {
             "id": "D",
             "text": {
-              "en": "Heatmap",
-              "ja": "ヒートマップ",
-              "pt": "Heatmap"
+              "en": "Heatmap widget",
+              "ja": "Heatmap widget",
+              "pt": "Heatmap widget"
             },
             "isCorrect": false
           }
         ],
         "explanation": {
-          "en": "The Log Stream widget provides a \"scrolling\" view of raw log entries.",
-          "ja": "ログ ストリーム ウィジェットは、生のログ エントリの「スクロール」ビューを提供します。",
-          "pt": "O widget Log Stream fornece uma visão \"rolante\" das entradas de log brutas."
+          "en": "The List widget displays individual items from data sources such as Logs, Events, Spans, and RUM. With the Logs data source, it shows the Log Management stream; the older Log Stream widget is now provided through the List widget. Query Value, Timeseries, and Heatmap show aggregated values, not individual logs.",
+          "ja": "List widget は、Logs、Events、Spans、RUM などのデータソースの個々の項目を一覧で表示します。データソースを Logs にすると、Log Management のログストリームを表示できます。以前の Log Stream ウィジェットは、現在は List widget で提供されています。Query Value、Timeseries、Heatmap は集計した値を表示するもので、個々のログは表示しません。",
+          "pt": "O List widget mostra itens individuais de fontes de dados como Logs, Events, Spans e RUM. Com a fonte de dados Logs, ele mostra o stream do Log Management; o antigo Log Stream widget agora é oferecido pelo List widget. Query Value, Timeseries e Heatmap mostram valores agregados, e não logs individuais."
         }
       },
       {
@@ -21863,52 +21863,52 @@
       {
         "id": "69",
         "question": {
-          "en": "Which visualization allows you to see \"Host health\" with a focus on geographical location (if tags are present)?",
-          "ja": "(タグが存在する場合) 地理的位置に焦点を当てて「ホストの健全性」を確認できるビジュアライゼーションはどれですか?",
-          "pt": "Qual visualização permite ver a \"saúde dos hosts\" com foco na localização geográfica (se houver tags)?"
+          "en": "Which Datadog visualization shows each host as a shape colored by a metric such as CPU utilization, and lets you group hosts by tags such as region or availability zone?",
+          "ja": "各ホストを CPU 使用率などのメトリクスで色分けした図形として表示し、region や availability zone などのタグでホストをグループ化できる Datadog の可視化機能はどれですか?",
+          "pt": "Qual visualização do Datadog mostra cada host como uma forma colorida por uma metric como o uso de CPU, e permite agrupar hosts por tags como region ou availability zone?"
         },
         "options": [
           {
             "id": "A",
             "text": {
-              "en": "Host Map (grouped by region).",
-              "ja": "ホスト マップ (リージョンでグループ化)。",
-              "pt": "Host Map (agrupado por region)."
+              "en": "Geomap widget",
+              "ja": "Geomap widget",
+              "pt": "Geomap widget"
             },
             "isCorrect": false
           },
           {
             "id": "B",
             "text": {
-              "en": "Geomap Widget.",
-              "ja": "地理地図ウィジェット。",
-              "pt": "Geomap Widget."
+              "en": "Host Map",
+              "ja": "Host Map",
+              "pt": "Host Map"
             },
             "isCorrect": true
           },
           {
             "id": "C",
             "text": {
-              "en": "Timeseries.",
-              "ja": "時系列 (Timeseries)。",
-              "pt": "Timeseries."
+              "en": "Timeseries widget",
+              "ja": "Timeseries widget",
+              "pt": "Timeseries widget"
             },
             "isCorrect": false
           },
           {
             "id": "D",
             "text": {
-              "en": "Event Stream.",
-              "ja": "イベントストリーム。",
-              "pt": "Event Stream."
+              "en": "Query Value widget",
+              "ja": "Query Value widget",
+              "pt": "Query Value widget"
             },
             "isCorrect": false
           }
         ],
         "explanation": {
-          "en": "The Geomap widget uses IP geolocation or specific tags to plot data on a world map.",
-          "ja": "Geomap ウィジェットは、IP 地理位置情報または特定のタグを使用して、世界地図上にデータをプロットします。",
-          "pt": "O widget Geomap usa a geolocalização de IP ou tags específicas para plotar dados em um mapa-múndi."
+          "en": "The Host Map shows hosts (and containers) as hexagons whose color and size come from metrics such as CPU utilization, and you can group and filter them by tags such as `region` or `availability-zone`. The Geomap widget plots data on a world map by country or subdivision ISO code; it is meant for geographic data such as stores or devices, not for host health. Timeseries graphs values over time, and Query Value shows a single number.",
+          "ja": "Host Map は、ホスト（やコンテナ）を六角形で表示し、その色と大きさを CPU 使用率などのメトリクスで決めます。`region` や `availability-zone` などのタグでグループ化や絞り込みもできます。Geomap ウィジェットは国や地域の ISO コードでデータを世界地図に表示するもので、店舗やデバイスのような地理的なデータ向けです。ホストの健全性を見るためのものではありません。Timeseries は値の時間変化を、Query Value は1つの数値を表示します。",
+          "pt": "O Host Map mostra hosts (e containers) como hexágonos cuja cor e tamanho vêm de metrics como o uso de CPU, e você pode agrupá-los e filtrá-los por tags como `region` ou `availability-zone`. O Geomap widget plota dados em um mapa-múndi por código ISO de país ou subdivisão; ele é feito para dados geográficos, como lojas ou dispositivos, e não para a saúde de hosts. Timeseries mostra valores ao longo do tempo, e Query Value mostra um único número."
         }
       },
       {
@@ -22992,52 +22992,52 @@
       {
         "id": "1",
         "question": {
-          "en": "You are running a performance test. Which command shows you the \"NIC\" (Network Interface Card) statistics, including drops and errors, on Linux?",
-          "ja": "パフォーマンス テストを実行しています。Linux 上でドロップやエラーを含む「NIC」(ネットワーク インターフェイス カード) 統計を表示するコマンドはどれですか?",
-          "pt": "Você está executando um teste de performance. Qual comando mostra as estatísticas da \"NIC\" (Network Interface Card), incluindo drops e erros, no Linux?"
+          "en": "During a performance test on Linux, you want per-interface statistics, including RX/TX errors and dropped packets. Which command shows them?",
+          "ja": "Linux で性能試験をしていて、インターフェースごとの統計（RX/TX のエラーやドロップしたパケットを含む）を見たいと考えています。これを表示するコマンドはどれですか?",
+          "pt": "Durante um teste de performance no Linux, você quer as estatísticas por interface, incluindo erros de RX/TX e pacotes descartados (dropped). Qual comando as mostra?"
         },
         "options": [
           {
             "id": "A",
             "text": {
-              "en": "`ip -s link (modern)`",
-              "ja": "`ip -s link (modern)`",
-              "pt": "`ip -s link (modern)`"
+              "en": "`ip -s link`",
+              "ja": "`ip -s link`",
+              "pt": "`ip -s link`"
             },
             "isCorrect": true
           },
           {
             "id": "B",
             "text": {
-              "en": "`ifconfig (legacy)`",
-              "ja": "`ifconfig (legacy)`",
-              "pt": "`ifconfig (legacy)`"
+              "en": "`ss -s`",
+              "ja": "`ss -s`",
+              "pt": "`ss -s`"
             },
             "isCorrect": false
           },
           {
             "id": "C",
             "text": {
-              "en": "`netstat -i (detailed)`",
-              "ja": "`netstat -i (detailed)`",
-              "pt": "`netstat -i (detailed)`"
+              "en": "`ip route`",
+              "ja": "`ip route`",
+              "pt": "`ip route`"
             },
             "isCorrect": false
           },
           {
             "id": "D",
             "text": {
-              "en": "`cat /proc/net/dev`",
-              "ja": "`cat /proc/net/dev`",
-              "pt": "`cat /proc/net/dev`"
+              "en": "`lsof -i`",
+              "ja": "`lsof -i`",
+              "pt": "`lsof -i`"
             },
             "isCorrect": false
           }
         ],
         "explanation": {
-          "en": "Multiple Linux tools can report NIC stats. `ip -s link` is the most modern, showing TX/RX errors and drops directly.",
-          "ja": "複数の Linux ツールで NIC 統計情報を報告できます。`ip -s link`は最も最新のもので、TX/RX エラーとドロップを直接表示します。",
-          "pt": "Várias ferramentas do Linux conseguem informar as estatísticas da NIC. O `ip -s link` é a mais moderna e mostra diretamente os erros e drops de TX/RX."
+          "en": "`ip -s link` shows statistics for each network interface, including RX/TX bytes, packets, errors, and dropped packets. `ss -s` prints a summary of sockets, `ip route` shows the routing table, and `lsof -i` lists open network connections by process; none of them shows interface errors or drops. Older tools such as `ifconfig`, `netstat -i`, and `/proc/net/dev` also show interface errors and drops.",
+          "ja": "`ip -s link` は、ネットワークインターフェースごとに RX/TX のバイト数、パケット数、エラー、ドロップしたパケットなどの統計を表示します。`ss -s` はソケットの概要を、`ip route` はルーティングテーブルを、`lsof -i` はプロセスごとに開いているネットワーク接続を表示するもので、どれもインターフェースのエラーやドロップは表示しません。なお、`ifconfig`、`netstat -i`、`/proc/net/dev` などの従来のツールでも、インターフェースのエラーやドロップを確認できます。",
+          "pt": "`ip -s link` mostra as estatísticas de cada interface de rede, incluindo bytes, pacotes, erros e pacotes descartados (dropped) de RX/TX. `ss -s` mostra um resumo dos sockets, `ip route` mostra a tabela de rotas, e `lsof -i` lista as conexões de rede abertas por processo; nenhum deles mostra erros ou drops de interface. Ferramentas mais antigas, como `ifconfig`, `netstat -i` e `/proc/net/dev`, também mostram erros e drops de interface."
         }
       },
       {
@@ -27378,9 +27378,9 @@
       {
         "id": "87",
         "question": {
-          "en": "What is the correct YAML syntax to define a list of tags in `datadog.yaml`?",
-          "ja": "`datadog.yaml`でタグのリストを定義するための正しい YAML 構文は何ですか?",
-          "pt": "Qual é a sintaxe YAML correta para definir uma lista de tags no `datadog.yaml`?"
+          "en": "In `datadog.yaml`, `tags` must be a YAML list of strings. Which of the following does NOT define a list?",
+          "ja": "`datadog.yaml` の `tags` は、文字列の YAML リストで書く必要があります。次のうち、リストになっていないものはどれですか?",
+          "pt": "No `datadog.yaml`, `tags` precisa ser uma lista YAML de strings. Qual das opções a seguir NÃO define uma lista?"
         },
         "options": [
           {
@@ -27395,35 +27395,35 @@
           {
             "id": "B",
             "text": {
-              "en": "Block-style list (using `- `) or inline-style list (using `[]`).",
-              "ja": "ブロック形式のリスト (`- ` を使う) か、インライン形式のリスト (`[]` を使う)。",
-              "pt": "Lista em estilo de bloco (usando `- `) ou lista em estilo inline (usando `[]`)."
-            },
-            "isCorrect": true
-          },
-          {
-            "id": "C",
-            "text": {
-              "en": "`tags:\\n  - env:prod\\n  - team:sre`",
-              "ja": "`tags:\\n  - env:prod\\n  - team:sre`",
-              "pt": "`tags:\\n  - env:prod\\n  - team:sre`"
+              "en": "`tags:` followed by the indented lines `- \"env:prod\"` and `- \"team:sre\"`",
+              "ja": "`tags:` の次の行から、インデントした `- \"env:prod\"` と `- \"team:sre\"` を書く",
+              "pt": "`tags:` seguido das linhas indentadas `- \"env:prod\"` e `- \"team:sre\"`"
             },
             "isCorrect": false
           },
           {
-            "id": "D",
+            "id": "C",
             "text": {
               "en": "`tags: env:prod, team:sre`",
               "ja": "`tags: env:prod, team:sre`",
               "pt": "`tags: env:prod, team:sre`"
             },
+            "isCorrect": true
+          },
+          {
+            "id": "D",
+            "text": {
+              "en": "`tags: [\"env:prod\"]`",
+              "ja": "`tags: [\"env:prod\"]`",
+              "pt": "`tags: [\"env:prod\"]`"
+            },
             "isCorrect": false
           }
         ],
         "explanation": {
-          "en": "YAML supports both inline list format (`[\"a\", \"b\"]`) and block format with `- ` items. Both are valid.",
-          "ja": "YAML は、インライン リスト形式 (`[\"a\", \"b\"]`) と `- ` 項目を含むブロック形式の両方をサポートします。どちらも有効です。",
-          "pt": "O YAML oferece suporte tanto ao formato de lista inline (`[\"a\", \"b\"]`) quanto ao formato de bloco com itens `- `. Ambos são válidos."
+          "en": "YAML has two equivalent ways to write a list: the flow style with square brackets (A, and D with a single item) and the block style with one `- ` item per line (B). `tags: env:prod, team:sre` is a single string, not a list, so the Agent does not read it as two tags.",
+          "ja": "YAML のリストには、同じ意味の書き方が2つあります。角かっこを使うフロースタイル（A と、要素が1つの D）と、1行に1つずつ `- ` で書くブロックスタイル（B）です。`tags: env:prod, team:sre` は1つの文字列でリストではないため、Agent はこれを2つのタグとして読みません。",
+          "pt": "O YAML tem duas formas equivalentes de escrever uma lista: o estilo flow com colchetes (A, e D com um único item) e o estilo block com um item `- ` por linha (B). `tags: env:prod, team:sre` é uma única string, e não uma lista, então o Agent não a lê como duas tags."
         }
       },
       {
